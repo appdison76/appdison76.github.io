@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모두의 북마크 받기</title>
-<meta name="description" content="유튜브·인스타·틱톡·기사·쇼핑 링크를 공유 한 번에 저장하고 정리하는 앱. Google Play에서 무료로 받으세요.">
+<meta name="description" content="유튜브·인스타·틱톡·기사·쇼핑 링크를 공유 한 번에 저장하고 정리하는 앱. Google Play·App Store에서 무료로 받으세요.">
 <meta property="og:title" content="모두의 북마크 — 공유 한 번에 링크 저장">
 <meta property="og:description" content="유튜브·인스타·틱톡 저장을 한 곳에. 자동 분류 · AI 요약 · 알림 · 목록 공유. 가입 없이 무료.">
 <style>
@@ -22,6 +22,11 @@
   .btn { display: block; width: 100%; padding: 18px 20px; border-radius: 14px; background: var(--red); color: #fff;
     font-size: 18px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 20px rgba(239,59,42,.3); }
   .btn:active { transform: translateY(1px); }
+  .btn2 { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 12px; padding: 15px 20px;
+    border-radius: 14px; border: 1.5px solid #e5c9c4; background: #fff; color: var(--ink); font-size: 16px; font-weight: 700; text-decoration: none; }
+  .btn2 small { color: var(--sub); font-weight: 500; font-size: 14px; }
+  .both .btn2 { border-color: var(--ink); background: var(--ink); color: #fff; padding: 18px 20px; font-size: 18px; }
+  .both .btn2 small { color: #d1d5db; }
   .alt { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--sub); }
   .search { margin-top: 28px; font-size: 13px; color: var(--sub); line-height: 1.6; }
   .search b { color: var(--ink); }
@@ -37,7 +42,8 @@
   <p class="chips">자동 분류 · AI 요약 · 알림 · 목록 공유 · 가입 없이 무료</p>
 
   <a id="go" class="btn" href="https://play.google.com/store/apps/details?id=com.appdison76.allbookmark">Google Play에서 무료로 받기</a>
-  <a id="web" class="alt" href="https://play.google.com/store/apps/details?id=com.appdison76.allbookmark">버튼이 안 되면 여기를 눌러 주세요</a>
+  <a id="other" class="btn2" href="https://apps.apple.com/kr/app/id6839863348">App Store에서 받기 <small>아이폰</small></a>
+  <a id="web" class="alt" href="https://play.google.com/store/apps/details?id=com.appdison76.allbookmark">Google Play 버튼이 안 되면 여기를 눌러 주세요</a>
 
   <p id="search" class="search">그래도 안 열리면 Play 스토어에서<br><b>‘모두의 북마크’</b>를 검색해 주세요.</p>
   <p id="ios" class="search" style="display:none">안 열리면 App Store에서<br><b>‘모두의 북마크’</b>를 검색해 주세요.</p>
@@ -51,10 +57,15 @@
   var web = 'https://play.google.com/store/apps/details?id=' + PKG + '&referrer=' + referrer;
   document.getElementById('web').href = web;
   var go = document.getElementById('go');
+  var other = document.getElementById('other');
+  var APP_STORE = 'https://apps.apple.com/kr/app/id6839863348';
+  // 다른 폰을 쓰는 친구에게 보낼 수도 있어서 두 스토어를 다 보여 준다(2026-12-06 사용자) — 내 폰 스토어가 크게, 다른 쪽은 아래 작게
   if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
     // 아이폰: 앱스토어(2026-12-03 1.0.3 출시)
     go.textContent = 'App Store에서 무료로 받기';
-    go.href = 'https://apps.apple.com/kr/app/id6839863348';
+    go.href = APP_STORE;
+    other.innerHTML = 'Google Play에서 받기 <small>안드로이드</small>';
+    other.href = web;
     document.getElementById('web').style.display = 'none';
     document.getElementById('search').style.display = 'none';
     document.getElementById('ios').style.display = 'block';
@@ -65,7 +76,12 @@
       '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
     go.href = intent;
   } else {
+    // PC 등: 두 스토어를 같은 크기로
     go.href = web;
+    document.querySelector('main').className = 'both';
+    other.innerHTML = 'App Store에서 무료로 받기';
+    document.getElementById('web').style.display = 'none';
+    document.getElementById('search').innerHTML = '폰에서 이 주소를 열거나, 스토어에서<br><b>‘모두의 북마크’</b>를 검색해 주세요.';
   }
 })();
 </script>
